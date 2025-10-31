@@ -1,0 +1,13 @@
+.nc-card {
+  background: #0a0a0a;
+  border: 1px solid #ff0055;
+  box-shadow: 0 0 8px #ff0055aa;
+  color: #e6e6e6;
+  padding: 8px 10px;
+  font-family: "Orbitron", "Share Tech Mono", monospace;
+}
+.nc-title { color: #ff2a6d; text-transform: uppercase; letter-spacing: 1px; }
+.nc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.nc-badge { border: 1px solid #444; padding: 2px 6px; border-radius: 4px; }
+.nc-btn { background: #111; border: 1px solid #ff0055; padding: 4px 8px; cursor: pointer; }
+.nc-btn:hover { background: #1a1a1a; }

@@ -1,0 +1,28 @@
+<section class="nightcity-prop-manager">
+  <header>
+    <h2>Night City Property Manager</h2>
+    <button class="nc-btn" data-action="create">+ Create Property</button>
+    <button class="nc-btn" data-action="tick-all">Advance Cycle (All)</button>
+  </header>
+
+  <div class="list">
+    {{#each properties}}
+      <div class="nc-card" data-doc="{{this._id}}">
+        <div class="nc-title">{{this.name}}</div>
+        <div class="nc-grid">
+          <div>Type: <span class="nc-badge">{{this.flags.nightcity-properties.data.type}}</span></div>
+          <div>District: {{this.flags.nightcity-properties.data.location.district}}</div>
+          <div>Base: {{this.flags.nightcity-properties.data.finance.base}}</div>
+          <div>Expenses: {{this.flags.nightcity-properties.data.finance.expenses}}</div>
+          <div>Security: {{this.flags.nightcity-properties.data.operations.security}}</div>
+          <div>Heat: {{this.flags.nightcity-properties.data.operations.heat}}</div>
+        </div>
+        <footer>
+          <button class="nc-btn" data-action="open">Open</button>
+          <button class="nc-btn" data-action="tick-one">Advance Cycle</button>
+          <button class="nc-btn" data-action="payout">Payout</button>
+        </footer>
+      </div>
+    {{/each}}
+  </div>
+</section>

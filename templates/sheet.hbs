@@ -1,0 +1,37 @@
+<section class="nightcity-prop-sheet">
+  <header class="nc-title">{{name}}</header>
+
+  <div class="nc-grid">
+    <label>Name <input type="text" name="name" value="{{name}}"/></label>
+    <label>Type
+      <select name="flags.nightcity-properties.data.type">
+        {{selectOptions types selected=flags.nightcity-properties.data.type}}
+      </select>
+    </label>
+    <label>District <input type="text" name="flags.nightcity-properties.data.location.district" value="{{flags.nightcity-properties.data.location.district}}"/></label>
+    <label>Base Revenue <input type="number" name="flags.nightcity-properties.data.finance.base" value="{{flags.nightcity-properties.data.finance.base}}"/></label>
+    <label>Multiplier <input type="number" step="0.1" name="flags.nightcity-properties.data.finance.mult" value="{{flags.nightcity-properties.data.finance.mult}}"/></label>
+    <label>Variance (d10×) <input type="number" name="flags.nightcity-properties.data.finance.variance" value="{{flags.nightcity-properties.data.finance.variance}}"/></label>
+    <label>Expenses <input type="number" name="flags.nightcity-properties.data.finance.expenses" value="{{flags.nightcity-properties.data.finance.expenses}}"/></label>
+    <label>Security (0-10) <input type="number" name="flags.nightcity-properties.data.operations.security" value="{{flags.nightcity-properties.data.operations.security}}"/></label>
+    <label>Heat (0-100) <input type="number" name="flags.nightcity-properties.data.operations.heat" value="{{flags.nightcity-properties.data.operations.heat}}"/></label>
+  </div>
+
+  <h3>Owners (shares)</h3>
+  <div class="owners">
+    {{#each flags.nightcity-properties.data.owners}}
+      <div>
+        <input type="text" value="{{this.actorId}}" data-owner="actorId"/>
+        <input type="number" value="{{this.shares}}" data-owner="shares"/>
+        <button class="nc-btn" data-action="remove-owner" data-idx="{{@index}}">Remove</button>
+      </div>
+    {{/each}}
+    <button class="nc-btn" data-action="add-owner">+ Add Owner</button>
+  </div>
+
+  <footer>
+    <button class="nc-btn" data-action="tick">Advance Cycle</button>
+    <button class="nc-btn" data-action="payout">Distribute Profits</button>
+    <button class="nc-btn" data-action="save">Save</button>
+  </footer>
+</section>
